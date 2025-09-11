@@ -23,6 +23,9 @@ import java.util.Map;
  */
 public class JacksonJsonService implements BaseJsonService {
 
+    /**
+     * objectMapper
+     */
     private final ObjectMapper objectMapper;
 
     public JacksonJsonService() {
@@ -36,6 +39,12 @@ public class JacksonJsonService implements BaseJsonService {
         objectMapper.configure(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS.mappedFeature(), true);
     }
 
+    /**
+     * converter string
+     * @param data data
+     * @return string
+     * @param <T> data type
+     */
     @Override
     public <T> String toString(T data) {
         return Attempt.supply(() -> objectMapper.writeValueAsString(data)).get();
@@ -60,6 +69,11 @@ public class JacksonJsonService implements BaseJsonService {
     @Override
     public <T> T toData(String data, Class<T> clazz) {
         return Attempt.supply(() -> objectMapper.readValue(data, clazz)).get();
+    }
+
+    @Override
+    public <T> T toData(Map map, Class<T> clazz) {
+        return Attempt.supply(() -> objectMapper.convertValue(map, clazz)).get();
     }
 
 

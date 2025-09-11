@@ -6,9 +6,11 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-json-parent</artifactId>
-        <version>1.0.0-jdk21</version>
+        <version>1.0.2-jdk24</version>
     </parent>
-
+    <name>json-jackson-tool</name>
+    <description>json-jackson-tool-des</description>
+    <url>https://gitee.com/pacebox/pacebox-json-parent.git</url>
     <artifactId>pacebox-json-jackson</artifactId>
 
     <properties>
