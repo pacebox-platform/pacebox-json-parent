@@ -12,6 +12,7 @@ import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.type.CollectionType;
 
+import java.io.Reader;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Map;
@@ -86,5 +87,20 @@ public class JacksonJsonService implements BaseJsonService {
     @Override
     public <T> List<Map> toListMap(List<T> data) {
         return objectMapper.convertValue(data, List.class);
+    }
+
+    @Override
+    public byte[] toMapByte(Map map) {
+        return objectMapper.writeValueAsBytes(map);
+    }
+
+    @Override
+    public <T> T readToData(byte[] data, Class<T> clazz) {
+        return objectMapper.readValue(data, clazz);
+    }
+
+    @Override
+    public <T> T readToData(Reader reader, Class<T> clazz) {
+        return objectMapper.readValue(reader, clazz);
     }
 }

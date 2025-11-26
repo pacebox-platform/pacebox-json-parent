@@ -6,6 +6,7 @@ import com.alibaba.fastjson2.JSONObject;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.json.BaseJsonService;
 
+import java.io.Reader;
 import java.util.List;
 import java.util.Map;
 
@@ -58,5 +59,20 @@ public class FastJsonService implements BaseJsonService {
     @Override
     public <T> List<Map> toListMap(List<T> data) {
         return toList(toString(data), Map.class);
+    }
+
+    @Override
+    public  byte[] toMapByte(Map map) {
+        return JSONObject.from(map).to(byte[].class);
+    }
+
+    @Override
+    public <T> T readToData(byte[] data, Class<T> clazz) {
+        return JSONObject.from(data).to(clazz);
+    }
+
+    @Override
+    public <T> T readToData(Reader reader, Class<T> clazz) {
+        return JSONObject.from(reader).to(clazz);
     }
 }

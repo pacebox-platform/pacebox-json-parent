@@ -6,6 +6,8 @@ import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.json.BaseJsonService;
 
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -60,5 +62,20 @@ public class GsonJsonService implements BaseJsonService {
     @Override
     public <T> List<Map> toListMap(List<T> data) {
         return toList(toString(data), Map.class);
+    }
+
+    @Override
+    public byte[] toMapByte(Map map) {
+        return gson.fromJson(toString(map), byte[].class);
+    }
+
+    @Override
+    public <T> T readToData(byte[] data, Class<T> clazz) {
+        return gson.fromJson(new String(data, StandardCharsets.UTF_8),clazz);
+    }
+
+    @Override
+    public <T> T readToData(Reader reader, Class<T> clazz) {
+        return gson.fromJson(reader,clazz);
     }
 }
